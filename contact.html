@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Home Clean | Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<style>
+:root{
+  --bg:#0c0c0c;
+  --card:#1a1a1a;
+  --text:#fff;
+  --muted:#dcdcdc;
+  --teal:#00B8D4;
+  --black:#000;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Calibri Light',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+h1,h2{font-family:'Cooper Black',serif;font-weight:400;}
+
+/* HEADER */
+header{
+  position:fixed;top:0;left:0;width:100%;
+  background:var(--black);
+  border-bottom:2px solid var(--teal);
+  z-index:1000;
+}
+.navbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 50px;
+}
+.logo-img{height:160px;width:auto;}
+nav{display:flex;gap:28px;}
+nav a{
+  color:#fff;text-decoration:none;font-weight:800;
+  transition:.3s;font-size:1.2rem;
+}
+nav a:hover{color:var(--teal);}
+.menu-toggle{display:none;color:#fff;font-size:30px;cursor:pointer;}
+@media(max-width:768px){
+  .logo-img{height:90px;}
+  nav{
+    display:none;flex-direction:column;
+    position:absolute;top:90px;right:0;width:100%;
+    background:#000;text-align:center;padding:20px 0;
+    border-top:1px solid #222;
+  }
+  nav.show{display:flex;}
+  .menu-toggle{display:block;}
+}
+
+/* HERO */
+.hero{
+  height:10vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:280px 20px 100px;text-align:center;
+}
+.hero h1{font-size:3.4rem;margin-bottom:10px;color:#fff;opacity:0;transform:translateY(25px);transition:opacity .8s ease, transform .8s ease;}
+.hero p{color:var(--muted);font-size:1.3rem;max-width:600px;margin:auto;opacity:0;transform:translateY(25px);transition:opacity .8s ease .3s, transform .8s ease .3s;}
+.hero.show h1, .hero.show p{opacity:1;transform:none;}
+
+/* CONTACT FORM */
+.contact-wrap{
+  display:flex;justify-content:center;align-items:center;
+  padding:80px 20px 100px;
+}
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;
+  max-width:480px;width:100%;
+  padding:40px 30px;text-align:center;
+  box-shadow:0 0 25px rgba(0,184,212,0.1);
+}
+.card h2{color:var(--teal);margin-bottom:16px;}
+form{
+  display:flex;flex-direction:column;gap:14px;
+}
+input,select,textarea{
+  width:100%;padding:14px;border-radius:10px;
+  border:1px solid #333;background:#101010;color:#fff;
+  transition:.3s;font-size:1rem;
+}
+input::placeholder{
+  color:#bfbfbf !important;opacity:1 !important;
+}
+select{
+  background:#101010;color:#fff;border:1px solid #333;
+}
+select option{
+  background:#000;color:#fff;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--teal);
+  box-shadow:0 0 8px rgba(0,184,212,.25);
+}
+input::file-selector-button{
+  background:var(--teal);color:#000;border:none;
+  border-radius:8px;padding:8px 14px;font-weight:600;
+  cursor:pointer;margin-right:10px;
+}
+button{
+  padding:12px;border:none;border-radius:10px;
+  background:var(--teal);color:#000;font-weight:700;
+  cursor:pointer;transition:.3s;
+}
+button:hover{background:#fff;color:#000;}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:35px 15px;background:#101010;
+  border-top:2px solid var(--teal);color:var(--text);
+  line-height:1.7;font-size:1rem;
+}
+footer a{color:var(--teal);text-decoration:none;font-weight:600;}
+footer a:hover{color:#fff;text-decoration:underline;}
+
+/* FLOATING CONTACT */
+.floating-contact{
+  position:fixed;bottom:10px;right:10px;
+  background:var(--teal);color:#000;border-radius:10px;
+  padding:20px 30px;display:flex;flex-direction:column;gap:3px;
+  z-index:100;box-shadow:0 0 15px rgba(0,184,212,0.3);
+}
+.floating-contact a{color:#000;text-decoration:none;font-weight:700;}
+.floating-contact a:hover{color:#fff;}
+.stop-floating{position:absolute !important;bottom:auto !important;}
+
+/* MOBILE VIEW */
+@media(max-width:768px){
+  .floating-contact{
+    right:8px;bottom:10px;padding:10px 14px!important;
+    font-size:0.85rem!important;border-radius:8px!important;
+  }
+  .floating-contact a{font-size:0.85rem!important;}
+}
+
+/* ✅ FLATPICKR DARK THEME FIX (month/year visible) */
+.flatpickr-calendar{
+  background:#0c0c0c !important;
+  border:1px solid var(--teal) !important;
+  color:#fff !important;
+  font-family:'Calibri Light';
+}
+.flatpickr-months {
+  background:#000 !important;
+  color:#fff !important;
+  border-bottom:1px solid var(--teal);
+}
+.flatpickr-current-month {
+  color:#00B8D4 !important;
+}
+.flatpickr-monthDropdown-months, .numInputWrapper input {
+  color:#fff !important;
+  background:#000 !important;
+}
+.flatpickr-prev-month, .flatpickr-next-month svg {
+  fill:#00B8D4 !important;
+}
+.flatpickr-day{color:#fff !important;}
+.flatpickr-day:hover{background:#00B8D4 !important;color:#000 !important;}
+.flatpickr-day.selected{background:#00B8D4 !important;color:#000 !important;}
+.flatpickr-time input, .flatpickr-time-separator, .flatpickr-am-pm{
+  color:#fff !important;
+}
+.flatpickr-am-pm{
+  background:var(--teal)!important;color:#000!important;font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <img src="logoprimehomeclean.jpg" alt="Logo" class="logo-img">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>We are your Cleaning Wizards!</h1>
+  <p>Schedule Your Clean Today and Enjoy a Sparkling Clean Home</p>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-wrap">
+  <div class="card">
+    <h2>Book Your Cleaning</h2>
+    <form id="contactForm" enctype="multipart/form-data">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+
+      <input type="text" id="date" name="date" placeholder="Select Date " required>
+      <input type="text" id="time" name="time" placeholder="Select Time " required>
+
+      <select name="service" required>
+        <option value="" disabled selected>Select a Service</option>
+        <option>Regular Cleaning</option>
+        <option>Deep Cleaning</option>
+        <option>End of Lease Cleaning</option>
+        <option>Commercial Cleaning</option>
+        <option>Office Cleaning</option>
+        <option>Builder’s Cleaning</option>
+        <option>Window Cleaning</option>
+      </select>
+
+      <label style="text-align:left;color:#ccc;font-size:0.9rem;">Upload Reference Images</label>
+      <input type="file" name="images[]" id="images" multiple accept="image/*" required>
+
+      <textarea name="message" rows="3" placeholder="Any special instructions?"></textarea>
+      <button type="submit">Submit Booking</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Prime Home Clean</p>
+  <p>📞 <a href="tel:0422443348">0422 443 348</a><br>
+     📞 <a href="tel:0455240012">0455 240 012</a></p>
+  <p>📧 <a href="mailto:primehomecleansa@gmail.com">primehomecleansa@gmail.com</a></p>
+  📍 Location:
+  <a href="https://www.google.com/maps/place/Adelaide,+South+Australia,+Australia/"
+     target="_blank" rel="noopener noreferrer">Adelaide, South Australia</a>
+</footer>
+
+<div class="floating-contact">
+  <a href="tel:0422443348">📞 0422 443 348</a>
+  <a href="tel:0455240012">📞 0455 240 012</a>
+  <p>📧 <a href="mailto:primehomecleansa@gmail.com">primehomecleansa@gmail.com</a></p>
+</div>
+
+<script>
+flatpickr("#date",{dateFormat:"Y-m-d",minDate:"today"});
+flatpickr("#time",{
+  enableTime:true,
+  noCalendar:true,
+  dateFormat:"h:i K",
+  allowInput:true,
+  time_24hr:false
+});
+
+/* animation */
+document.addEventListener("DOMContentLoaded",()=>{
+  const hero=document.querySelector(".hero");
+  setTimeout(()=>hero.classList.add("show"),200);
+});
+
+/* booking popup */
+document.getElementById('contactForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const formData=new FormData(this);
+  try{
+    const response=await fetch('submit.php',{method:'POST',body:formData});
+    const result=await response.text();
+    if(result.trim()==='success'){
+      Swal.fire({icon:'success',title:'✅ Successfully Booked!',text:'Thank you for contacting Prime Home Clean.',confirmButtonColor:'#00B8D4',background:'#111',color:'#fff'});
+      this.reset();
+    }else{
+      Swal.fire({icon:'error',title:'❌ Error!',text:result,confirmButtonColor:'#00B8D4',background:'#111',color:'#fff'});
+    }
+  }catch(err){
+    Swal.fire({icon:'error',title:'❌ Network Error!',text:'Could not connect to server.',confirmButtonColor:'#00B8D4',background:'#111',color:'#fff'});
+  }
+});
+
+/* floating contact stop before footer */
+document.addEventListener("DOMContentLoaded",()=>{
+  const floating=document.querySelector(".floating-contact");
+  const footer=document.querySelector("footer");
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting) floating.classList.add("stop-floating");
+      else floating.classList.remove("stop-floating");
+    });
+  },{threshold:0.2});
+  observer.observe(footer);
+});
+
+function toggleMenu(){
+  document.getElementById('navMenu').classList.toggle('show');
+}
+</script>
+<script>
+/* ✅ Flatpickr Setup (show placeholder + same look on mobile) */
+flatpickr("#date", {
+  dateFormat: "Y-m-d",
+  minDate: "today",
+  disableMobile: true,  // 🔹 ensures placeholder visible on mobile
+  altInput: true,
+  altFormat: "F j, Y"
+});
+
+flatpickr("#time", {
+  enableTime: true,
+  noCalendar: true,
+  dateFormat: "h:i K",
+  allowInput: true,
+  time_24hr: false,
+  disableMobile: true,  // 🔹 ensures placeholder visible on mobile
+});
+
+/* ✅ Animation */
+document.addEventListener("DOMContentLoaded",()=>{
+  const hero=document.querySelector(".hero");
+  setTimeout(()=>hero.classList.add("show"),200);
+});
+
+/* ✅ Form submit popup */
+document.getElementById('contactForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const formData=new FormData(this);
+  try{
+    const response=await fetch('submit.php',{method:'POST',body:formData});
+    const result=await response.text();
+    if(result.trim()==='success'){
+      Swal.fire({icon:'success',title:'✅ Successfully Booked!',text:'Thank you for contacting Prime Home Clean.',confirmButtonColor:'#00B8D4',background:'#111',color:'#fff'});
+      this.reset();
+    }else{
+      Swal.fire({icon:'error',title:'❌ Error!',text:result,confirmButtonColor:'#00B8D4',background:'#111',color:'#fff'});
+    }
+  }catch(err){
+    Swal.fire({icon:'error',title:'❌ Network Error!',text:'Could not connect to server.',confirmButtonColor:'#00B8D4',background:'#111',color:'#fff'});
+  }
+});
+
+/* ✅ Floating contact visibility fix */
+document.addEventListener("DOMContentLoaded",()=>{
+  const floating=document.querySelector(".floating-contact");
+  const footer=document.querySelector("footer");
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting) floating.classList.add("stop-floating");
+      else floating.classList.remove("stop-floating");
+    });
+  },{threshold:0.2});
+  observer.observe(footer);
+});
+
+function toggleMenu(){
+  document.getElementById('navMenu').classList.toggle('show');
+}
+</script>
+
+</body>
+</html>

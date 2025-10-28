@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Home Clean | Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0c;
+  --card:#1a1a1a;
+  --text:#fff;
+  --muted:#dcdcdc;
+  --teal:#00B8D4;
+  --black:#000;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Calibri Light',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+h1,h2{font-family:'Cooper Black',serif;font-weight:400;}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;left:0;width:100%;
+  background:var(--black);
+  border-bottom:2px solid var(--teal);
+  z-index:1000;
+}
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 50px;
+}
+.logo-img{height:160px;width:auto;}
+@media(max-width:768px){.logo-img{height:90px;}}
+nav{display:flex;gap:28px;}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+  font-size: 1.2rem;
+}
+nav a:hover{color:var(--teal);}
+.menu-toggle{
+  display:none;
+  color:#fff;
+  font-size:30px;
+  cursor:pointer;
+}
+@media(max-width:768px){
+  nav{
+    display:none;
+    flex-direction:column;
+    position:absolute;
+    top:90px;
+    right:0;
+    width:100%;
+    background:#000;
+    text-align:center;
+    padding:20px 0;
+    border-top:1px solid #222;
+  }
+  nav.show{display:flex;}
+  .menu-toggle{display:block;}
+}
+
+/* HERO */
+.hero{
+  height:50vh;
+  background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75));
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#fff;
+  padding:300px 20px 80px;
+}
+.hero h1{
+  font-size:3.6rem;
+  margin-bottom:6px;
+}
+.hero p{
+  max-width:650px;
+  margin:auto;
+  font-size:1.4rem;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* Animation */
+.hero h1, .hero p {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.hero.show h1, .hero.show p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SERVICES SECTION */
+.services-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 100px auto;
+  padding: 0 20px;
+}
+.service {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 30px;
+  transition: transform 0.3s ease;
+}
+.service:nth-child(even) {
+  flex-direction: row-reverse;
+  background: #111;
+}
+.service:hover {transform: translateY(-5px);}
+.service-img img {
+  width: 100%;
+  max-width: 450px;
+  height: 280px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.service-text {flex: 1;}
+.service-text h2 {
+  font-family: 'Cooper Black';
+  color: #00B8D4;
+  margin-bottom: 10px;
+}
+.service-text p {
+  font-family: 'Calibri Light';
+  color: #ddd;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+.service-text a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2px solid #00B8D4;
+  border-radius: 8px;
+  color: #00B8D4;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.service-text a:hover {
+  background: #00B8D4;
+  color: #000;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:28px;
+  background:#101010;
+  border-top:2px solid var(--teal);
+}
+footer a{color:var(--teal);text-decoration:none;}
+footer a:hover{color:#fff;}
+
+/* ✅ FLOATING CONTACT */
+.floating-contact{
+  position:fixed;
+  bottom:10px;
+  right:10px;
+  background:var(--teal);
+  color:#000;
+  border-radius:10px;
+  padding:20px 30px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  z-index:100;
+  transition:opacity .3s ease;
+}
+.floating-contact a{
+  color:#000;
+  text-decoration:none;
+  font-weight:700;
+}
+.floating-contact a:hover{color:#fff;}
+
+/* ✅ MOBILE VIEW FIX */
+@media(max-width:768px){
+  .service{
+    flex-direction: column !important; /* All vertical like “Regular Cleaning” */
+    text-align:center;
+    padding:20px;
+    gap:20px;
+  }
+  .service:nth-child(even){
+    flex-direction: column !important;
+  }
+  .service-img img{
+    width:100%;
+    max-width:100%;
+    height:220px;
+  }
+  .service-text h2{
+    font-size:1.3rem;
+  }
+  .service-text p{
+    font-size:0.95rem;
+    line-height:1.5;
+  }
+  .service-text a{
+    font-size:0.9rem;
+    padding:6px 12px;
+  }
+
+  /* Floating contact smaller and right corner */
+  .floating-contact{
+    right:8px;
+    bottom:10px;
+    padding:10px 14px!important;
+    font-size:0.85rem!important;
+    border-radius:8px!important;
+  }
+  .floating-contact a{font-size:0.85rem!important;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <img src="logoprimehomeclean.jpg" alt="Logo" class="logo-img">
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Services You’ll Love</h1>
+  <p>Discover the Difference of Our Home Cleaning Experts.</p>
+</section>
+
+<div class="services-wrapper">
+
+  <div class="service">
+    <div class="service-img"><img src="regularclean.jpg" alt="Regular Cleaning"></div>
+    <div class="service-text">
+      <h2>Regular Cleaning</h2>
+      <p>A perfect choice for everyday freshness! Our team keeps your home spotless with regular dusting, mopping, and sanitizing — so you can enjoy a clean, stress-free environment every day.</p>
+      <a href="contact.html">Book Now</a>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-img"><img src="deepclean.jpg" alt="Deep Cleaning"></div>
+    <div class="service-text">
+      <h2>Deep Cleaning</h2>
+      <p>Go beyond the surface with our deep cleaning service. We target hidden dust, grease, and grime — leaving your home or office sparkling clean from corner to corner.</p>
+      <a href="contact.html">Book Now</a>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-img"><img src="leaseclean.jpg" alt="End of Lease Cleaning"></div>
+    <div class="service-text">
+      <h2>End of Lease Cleaning</h2>
+      <p>Moving out? We handle the hard work! From floors to fixtures, our detailed end-of-lease cleaning ensures your property meets inspection standards and helps you get your full bond back.</p>
+      <a href="contact.html">Book Now</a>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-img"><img src="commercialclean.jpg" alt="Commercial Cleaning"></div>
+    <div class="service-text">
+      <h2>Commercial Cleaning</h2>
+      <p>We keep your business premises clean and professional. Whether it’s a retail store or a large commercial space, our cleaning experts maintain the hygiene and shine your brand deserves.</p>
+      <a href="contact.html">Book Now</a>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-img"><img src="officeclean.jpg" alt="Office Cleaning"></div>
+    <div class="service-text">
+      <h2>Office Cleaning</h2>
+      <p>A clean workspace boosts productivity! We ensure spotless desks, sanitized washrooms, and a fresh atmosphere — creating a healthy environment for your team and clients.</p>
+      <a href="contact.html">Book Now</a>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-img"><img src="builderclean.jpg" alt="Builder’s Cleaning"></div>
+    <div class="service-text">
+      <h2>Builder’s Cleaning</h2>
+      <p>Post-construction mess? No worries. Our builder’s cleaning service clears dust, debris, and stains — making your newly built or renovated property move-in ready.</p>
+      <a href="contact.html">Book Now</a>
+    </div>
+  </div>
+
+  <div class="service">
+    <div class="service-img"><img src="windowclean.jpg" alt="Window Cleaning"></div>
+    <div class="service-text">
+      <h2>Window Cleaning</h2>
+      <p>See the world clearly again! We remove dirt, streaks, and water spots for crystal-clear windows — enhancing natural light and the overall look of your space.</p>
+      <a href="contact.html">Book Now</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Prime Home Clean</p>
+  <a href="tel:0422443348">📞 0422 443 348</a><br>
+  <a href="tel:0455240012">📞 0455 240 012</a>
+  <p>📧 <a href="mailto:primehomecleansa@gmail.com">primehomecleansa@gmail.com</a></p>
+  <p>📍 Location: 
+    <a href="https://www.google.com/maps/place/Adelaide,+South+Australia,+Australia/" target="_blank">Adelaide, South Australia</a>
+  </p>
+</footer>
+
+<!-- ✅ Floating contact -->
+<div class="floating-contact">
+  <a href="tel:0422443348">📞 0422 443 348</a>
+  <a href="tel:0455240012">📞 0455 240 012</a>
+  <p>📧 <a href="mailto:primehomecleansa@gmail.com">primehomecleansa@gmail.com</a></p>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById('navMenu').classList.toggle('show');
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const hero = document.querySelector('.hero');
+  setTimeout(() => { hero.classList.add('show'); }, 100);
+});
+</script>
+
+</body>
+</html>
